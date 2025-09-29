@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Wishes 🎂</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 20px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: auto;
+        }
+        .btn {
+            margin-top: 40px;
+            display: inline-block;
+            background: #ff9ff3;
+            padding: 12px 30px;
+            border-radius: 30px;
+            color: #fff;
+            font-size: 18px;
+            font-family: 'Pacifico', cursive;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: #f368e0;
+        }
+
+        /* BALLOONS */
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 70px;
+            border-radius: 50% 50% 50% 50%;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.9;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh); }
+            100% { transform: translateY(-150vh); }
+        }
+
+        /* CONFETTI CANVAS */
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <h1>Happy Birthday Jingga! 🎉</h1>
+    <p>Semoga di umur baru ini kamu makin kuat, makin semangat, dan makin bahagia.</p>
+    <p>Semoga apa pun yang kamu usahakan bisa berjalan lancar dan membawa hasil terbaik.</p>
+    <p>Stay humble, stay keren, dan jangan lupa istirahat walau sok sibuk. WYATB!</p>
+
+    <a href="index.html" class="btn">← Back to Cake</a>
+
+    <script>
+        // Generate Balloons
+        const colors = ["#ff8fa3", "#ff6f91", "#d28eff"];
+        for (let i = 0; i < 10; i++) {
+            let balloon = document.createElement("div");
+            balloon.classList.add("balloon");
+            balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.left = Math.random() * 100 + "vw";
+            balloon.style.animationDuration = 5 + Math.random() * 5 + "s";
+            document.body.appendChild(balloon);
+        }
+
+        // Confetti Effect
+        const canvas = document.getElementById("confettiCanvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const confettiCount = 150;
+        const confetti = [];
+        const confettiColors = ["#ff8fa3", "#ffd740", "#d28eff", "#ff9ff3"];
+
+        for (let i = 0; i < confettiCount; i++) {
+            confetti.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 6 + 4,
+                d: Math.random() * confettiCount,
+                color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                tilt: Math.floor(Math.random() * 10) - 10,
+                tiltAngleIncremental: Math.random() * 0.07 + 0.05,
+                tiltAngle: 0
+            });
+        }
+
+        function drawConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confetti.forEach(c => {
+                ctx.beginPath();
+                ctx.lineWidth = c.r / 2;
+                ctx.strokeStyle = c.color;
+                ctx.moveTo(c.x + c.tilt + c.r / 4, c.y);
+                ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r / 4);
+                ctx.stroke();
+            });
+            updateConfetti();
+        }
+
+        function updateConfetti() {
+            confetti.forEach(c => {
+                c.tiltAngle += c.tiltAngleIncremental;
+                c.y += (Math.cos(c.d) + 3 + c.r / 2) / 2;
+                c.x += Math.sin(c.d);
+                c.tilt = Math.sin(c.tiltAngle) * 15;
+                if (c.y > canvas.height) { c.y = -10; c.x = Math.random() * canvas.width; }
+            });
+        }
+
+        (function animateConfetti() {
+            requestAnimationFrame(animateConfetti);
+            drawConfetti();
+        })();
+    </script>
+
+</body>
+</html>
